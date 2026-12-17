@@ -1,0 +1,660 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Calibration" href="calibration.html"><link rel="prev" title="API reference" href="index.html">
+        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/api/specification.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Population and specification - CateSim 0.5.0.dev0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #095e62;
+  --color-brand-content: #006965;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #80e1d6;
+  --color-brand-content: #80e1d6;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #80e1d6;
+  --color-brand-content: #80e1d6;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     Development preview for CateSim 0.5.0.dev0. Some examples require features beyond the latest PyPI release. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">CateSim 0.5.0.dev0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">CateSim 0.5.0.dev0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start.html">Installation and quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts.html">Concepts and targets</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/construct.html">Construct a DGP from scratch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/changes.html">Change targets or shapes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/overlap.html">Control overlap and prevalence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/sampling.html">Draw paired and nested samples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/evaluation.html">Evaluate CATE predictions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/import.html">Import a supplied mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/observational.html">Fit a mechanism to observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/trial.html">Introduce confounding in a randomized trial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Population and specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calibration.html">Calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mechanism.html">DGP and sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">Diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation.html">Evaluation metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fitting.html">Importing and fitting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="population-and-specification">
+<h1>Population and specification<a class="headerlink" href="#population-and-specification" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="catesim.EmpiricalPopulation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">EmpiricalPopulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'supplied'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.EmpiricalPopulation" title="Link to this definition">¶</a></dt>
+<dd><p>Covariate rows and the discrete law used for calibration and sampling.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>array_like of shape (n_population, n_features)</em>) -- Finite numeric covariates with at least one row. Encoding and other
+transformations must be performed by the caller before construction.</p></li>
+<li><p><strong>weights</strong> (<em>array_like of shape (n_population,), optional</em>) -- Finite, nonnegative row weights, not all zero. Omit for uniform weights.
+Weights are normalized to sum to one; zero-weight rows are permitted.</p></li>
+<li><p><strong>name</strong> (<em>str, default=&quot;supplied&quot;</em>) -- Descriptive label used in the object's representation.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>X</strong> (<em>ndarray of float</em>) -- Owned, read-only copy of the covariates in their supplied representation.</p></li>
+<li><p><strong>weights</strong> (<em>ndarray of float</em>) -- Owned, read-only normalized weights. The same weights define the
+calibration measure, row-sampling probabilities, and default risk law.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) -- Population label.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ValueError</strong> -- If covariates are empty, nonfinite, or not a matrix, or weights are
+    nonfinite, negative, misaligned, or all zero.</p></li>
+<li><p><strong>TypeError</strong> -- If <code class="docutils literal notranslate"><span class="pre">name</span></code> is not a string.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Sampling from this population means drawing rows with replacement.
+Population support size is separate from a DGP's training sample size.
+Repeated covariate values may occupy separate rows and retain their weights.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span> <span class="o">=</span> <span class="n">EmpiricalPopulation</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">population</span><span class="o">.</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="go">0.75</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">population</span><span class="o">.</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="go">0.1875</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="catesim.EmpiricalPopulation.mean">
+<span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.EmpiricalPopulation.mean" title="Link to this definition">¶</a></dt>
+<dd><p>Return the weighted population mean of a row-aligned vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>values</strong> (<em>array_like of shape (n_population,)</em>) -- Values in the same row order as <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>float</em> -- Sum of values multiplied by the normalized population weights.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> -- If the vector length differs from the population size.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span> <span class="o">=</span> <span class="n">EmpiricalPopulation</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="go">0.75</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="catesim.EmpiricalPopulation.var">
+<span class="sig-name descname"><span class="pre">var</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.EmpiricalPopulation.var" title="Link to this definition">¶</a></dt>
+<dd><p>Return weighted population variance, without a degrees-of-freedom correction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>values</strong> (<em>array_like of shape (n_population,)</em>) -- Values in the same row order as <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>float</em> -- Weighted mean squared deviation from the weighted mean. This is
+a moment of the discrete population, not a sample variance estimate.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> -- If the vector length differs from the population size.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span> <span class="o">=</span> <span class="n">EmpiricalPopulation</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">var</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="go">0.1875</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="catesim.EmpiricalPopulation.cov">
+<span class="sig-name descname"><span class="pre">cov</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">left</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.EmpiricalPopulation.cov" title="Link to this definition">¶</a></dt>
+<dd><p>Return weighted population covariance of two row-aligned vectors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>left, right</strong> (<em>array_like of shape (n_population,)</em>) -- Values in the same row order as <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>float</em> -- Weighted product of centered values, without a sample-size correction.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> -- If either vector length differs from the population size.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span> <span class="o">=</span> <span class="n">EmpiricalPopulation</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">cov</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span class="go">-0.1875</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="catesim.Shapes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">Shapes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">assignment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">effect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.Shapes" title="Link to this definition">¶</a></dt>
+<dd><p>Deterministic base inputs to the joint calibration construction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>assignment</strong> (<em>callable, optional</em>) -- Base assignment index <code class="docutils literal notranslate"><span class="pre">g0(X)</span></code>. May be omitted for randomized
+assignment, where <code class="docutils literal notranslate"><span class="pre">q=pi*(1-pi)</span></code>.</p></li>
+<li><p><strong>baseline</strong> (<em>callable, optional</em>) -- Base prognosis <code class="docutils literal notranslate"><span class="pre">b0(X)</span></code>. Required when the requested baseline has
+residual variation not supplied by the propensity anchor.</p></li>
+<li><p><strong>effect</strong> (<em>callable, optional</em>) -- Base effect modification <code class="docutils literal notranslate"><span class="pre">u0(X)</span></code>. Required when the requested CATE
+has residual variation not supplied by preceding construction terms.</p></li>
+<li><p><strong>noise0, noise1</strong> (<em>callable, optional</em>) -- Nonnegative arm-noise shapes, each defaulting to constant one. An
+active shape must have positive weighted second moment on the population.
+<code class="docutils literal notranslate"><span class="pre">noise1</span></code> is unused when <code class="docutils literal notranslate"><span class="pre">nu=0</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>TypeError</strong> -- If a supplied value is neither callable nor <code class="docutils literal notranslate"><span class="pre">None</span></code>. Shape values
+    and required residual rank are checked later during calibration.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>A callable accepts a numeric matrix of shape (n, p) and returns finite
+values of shape (n,) or (n, 1). It must be row-wise: a row's value cannot
+depend on other rows in the evaluation batch. Fit preprocessing outside
+the callable and keep its state fixed; do not standardize each incoming
+batch separately.</p>
+<p>These are input shapes, not final propensities or outcome functions.
+Calibration normalizes and projects them under the population weights.
+Keeping the callables fixed while changing targets can change the final
+baseline and CATE; <code class="docutils literal notranslate"><span class="pre">CalibrationReport.shape_retention</span></code> measures how far.
+Callables and their captured state are not copied or snapshotted. Unused
+shapes may be omitted and are not evaluated. A DGP can be pickled only
+when its callables can: module-level functions can, lambdas cannot.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Shapes</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">shapes</span> <span class="o">=</span> <span class="n">Shapes</span><span class="p">(</span><span class="n">assignment</span><span class="o">=</span><span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
+<span class="gp">... </span>                <span class="n">baseline</span><span class="o">=</span><span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="gp">... </span>                <span class="n">effect</span><span class="o">=</span><span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">shapes</span><span class="o">.</span><span class="n">noise0</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[1.0, 1.0, 1.0]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="catesim.Targets">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">Targets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R0_squared</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s_tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho_be</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho_ue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho_ub</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.Targets" title="Link to this definition">¶</a></dt>
+<dd><p>Nine scalar targets under the calibration population's weights.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pi</strong> (<em>float, default=0.5</em>) -- Treatment prevalence <code class="docutils literal notranslate"><span class="pre">E[e(X)]</span></code>, strictly between zero and one.</p></li>
+<li><p><strong>q</strong> (<em>float, default=0.2</em>) -- Average overlap <code class="docutils literal notranslate"><span class="pre">E[e(X)*(1-e(X))]</span></code>, with <code class="docutils literal notranslate"><span class="pre">q_inf</span> <span class="pre">&lt;</span> <span class="pre">q</span> <span class="pre">&lt;=</span> <span class="pre">pi*(1-pi)</span></code>.
+Equality at the upper bound means randomized assignment. The lower
+bound <code class="docutils literal notranslate"><span class="pre">q_inf</span></code> is the overlap limit as the assignment slope grows
+at fixed prevalence. On a finite support it is positive unless <code class="docutils literal notranslate"><span class="pre">pi</span></code>
+equals the total weight of all rows scoring above some threshold;
+tied scores enlarge it, including scores that differ only by rounding
+(see <code class="docutils literal notranslate"><span class="pre">overlap_bounds</span></code>). An infeasible request reports both bounds,
+and <code class="docutils literal notranslate"><span class="pre">overlap_bounds</span></code> returns them beforehand. <code class="docutils literal notranslate"><span class="pre">q</span></code> is an average
+and does not bound the propensity tails; see <code class="docutils literal notranslate"><span class="pre">calibrate</span></code>.</p></li>
+<li><p><strong>R0_squared</strong> (<em>float, default=0.5</em>) -- Baseline prognostic strength
+<code class="docutils literal notranslate"><span class="pre">Var(mu0)/(Var(mu0)</span> <span class="pre">+</span> <span class="pre">E[sigma0_sq])</span></code>, in [0, 1).</p></li>
+<li><p><strong>delta</strong> (<em>float, default=0.0</em>) -- Population mean CATE. The unit-noise normalization makes this a signed effect
+size in noise-SD units, not factual-outcome-SD units.</p></li>
+<li><p><strong>s_tau</strong> (<em>float, default=1.0</em>) -- Nonnegative population SD of CATE, also in noise-SD units. Zero
+specifies a constant conditional effect.</p></li>
+<li><p><strong>nu</strong> (<em>float, default=1.0</em>) -- Nonnegative, finite arm-noise ratio
+<code class="docutils literal notranslate"><span class="pre">sqrt(E[sigma1_sq])/sqrt(E[sigma0_sq])</span></code>. This is an RMS ratio; the
+pointwise SD ratio can vary when the noise shapes differ. Zero makes
+the treated arm noiseless. Infinite ratios are outside this normalization.</p></li>
+<li><p><strong>rho_be</strong> (<em>float, None, or &quot;free&quot;, default=0.0</em>) -- <code class="docutils literal notranslate"><span class="pre">Corr(mu0(X),</span> <span class="pre">e(X))</span></code>. Must be in [-1, 1] or <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> when baseline
+and propensity vary; must be <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> when
+<code class="docutils literal notranslate"><span class="pre">R0_squared=0</span></code> or assignment is randomized.</p></li>
+<li><p><strong>rho_ue</strong> (<em>float, None, or &quot;free&quot;, default=0.0</em>) -- <code class="docutils literal notranslate"><span class="pre">Corr(tau(X),</span> <span class="pre">e(X))</span></code>. Must be in [-1, 1] or <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> when effect
+and propensity vary; must be <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> when <code class="docutils literal notranslate"><span class="pre">s_tau=0</span></code> or
+assignment is randomized.</p></li>
+<li><p><strong>rho_ub</strong> (<em>float, None, or &quot;free&quot;, default=0.0</em>) -- <code class="docutils literal notranslate"><span class="pre">Corr(mu0(X),</span> <span class="pre">tau(X))</span></code>. Must be in [-1, 1] or <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> when both
+outcome signals vary; must be <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> when
+<code class="docutils literal notranslate"><span class="pre">R0_squared=0</span></code> or <code class="docutils literal notranslate"><span class="pre">s_tau=0</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Construction stores values; scientific validation happens in <code class="docutils literal notranslate"><span class="pre">calibrate</span></code>.
+Active correlations must form a compatible positive semidefinite matrix,
+and supplied shapes must have enough residual rank. The correlations are
+not unrestricted coordinates in a cube. Undefined correlations use
+<code class="docutils literal notranslate"><span class="pre">None</span></code>, not zero.</p>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> leaves a correlation uncontrolled, so that calibration keeps
+an input shape up to location and scale instead of rotating it to hold
+the correlation. <code class="docutils literal notranslate"><span class="pre">rho_be=&quot;free&quot;</span></code> keeps the baseline shape. The effect
+shape is kept when its defined correlations, <code class="docutils literal notranslate"><span class="pre">rho_ue</span></code> and <code class="docutils literal notranslate"><span class="pre">rho_ub</span></code>,
+are all <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code>; leaving only one of two defined effect correlations
+free is not supported. A free correlation is an outcome of calibration,
+reported in <code class="docutils literal notranslate"><span class="pre">CalibrationReport.achieved</span></code> and <code class="docutils literal notranslate"><span class="pre">DGP.characteristics</span></code>.
+Leaving all three free keeps both shapes, so a change of <code class="docutils literal notranslate"><span class="pre">pi</span></code> or <code class="docutils literal notranslate"><span class="pre">q</span></code>
+changes the assignment with the CATE held exactly and the control mean
+held up to a scale it shares with the noise; see <code class="docutils literal notranslate"><span class="pre">calibrate</span></code>.
+<code class="docutils literal notranslate"><span class="pre">DGP.with_targets</span></code> holds a DGP's own final functions when it frees
+them.</p>
+<p>The outcome normalization fixes <code class="docutils literal notranslate"><span class="pre">E[mu0]=0</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sqrt(E[(1-e)*sigma0_sq</span> <span class="pre">+</span> <span class="pre">e*sigma1_sq])=1</span></code>. Fully noiseless mechanisms
+are excluded. Changing a target with the others fixed can reshape final
+functions even when all input shape callables stay fixed.</p>
+<p class="rubric">Examples</p>
+<p>Make the example's CATE constant, removing its undefined correlations:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">constant</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">targets</span><span class="p">,</span> <span class="n">s_tau</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rho_ue</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rho_ub</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">constant</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span><span class="o">.</span><span class="n">calibration</span><span class="o">.</span><span class="n">achieved</span><span class="p">[</span><span class="s2">"s_tau"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-8</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="catesim.examples.make_example">
+<span class="sig-prename descclassname"><span class="pre">catesim.examples.</span></span><span class="sig-name descname"><span class="pre">make_example</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.examples.make_example" title="Link to this definition">¶</a></dt>
+<dd><p>Create a reproducible example population, input shapes, and targets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>population_size</strong> (<em>int, default=512</em>) -- Number of rows in the empirical covariate population, at least four.
+This is the population support size, not the number of observations
+later requested from a calibrated DGP.</p></li>
+<li><p><strong>seed</strong> (<em>int, default=7</em>) -- Nonnegative integer seed for generating the covariates with a local
+NumPy random generator. The global random state is not changed.
+Dataset sampling uses a separate seed supplied to <code class="docutils literal notranslate"><span class="pre">DGP.sample</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>population</strong> (<em>EmpiricalPopulation</em>) -- Four independent standard-normal covariates with uniform row weights.
+The population owns a read-only copy of the generated matrix.</p></li>
+<li><p><strong>shapes</strong> (<em>Shapes</em>) -- Assignment index <code class="docutils literal notranslate"><span class="pre">X[:,</span> <span class="pre">0]</span></code>, baseline shape
+<code class="docutils literal notranslate"><span class="pre">X[:,</span> <span class="pre">1]</span> <span class="pre">+</span> <span class="pre">0.3</span> <span class="pre">*</span> <span class="pre">X[:,</span> <span class="pre">0]**2</span></code>, and effect shape
+<code class="docutils literal notranslate"><span class="pre">sin(X[:,</span> <span class="pre">2])</span> <span class="pre">+</span> <span class="pre">0.2</span> <span class="pre">*</span> <span class="pre">X[:,</span> <span class="pre">3]**2</span></code>. Both noise shapes are constant one.
+These deterministic input shapes are not the final conditional means
+or CATE, which are constructed by calibration.</p></li>
+<li><p><strong>targets</strong> (<em>Targets</em>) -- Explicit defaults: <code class="docutils literal notranslate"><span class="pre">pi=0.3</span></code>, <code class="docutils literal notranslate"><span class="pre">q=0.18</span></code>, <code class="docutils literal notranslate"><span class="pre">R0_squared=0.6</span></code>,
+<code class="docutils literal notranslate"><span class="pre">delta=0.2</span></code>, <code class="docutils literal notranslate"><span class="pre">s_tau=0.7</span></code>, <code class="docutils literal notranslate"><span class="pre">nu=1.0</span></code>, <code class="docutils literal notranslate"><span class="pre">rho_be=0.4</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rho_ue=-0.2</span></code>, and <code class="docutils literal notranslate"><span class="pre">rho_ub=0.1</span></code>. These stay fixed across seeds.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> -- If the support size is not an integer of at least four, or the seed
+    is not a nonnegative integer. Booleans are rejected for either input.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This function generates inputs without calibrating or sampling a DGP.
+Each call returns new population, shape, and target objects. Four support
+rows are the minimum for the three nondegenerate aligned surfaces in this
+example; <code class="docutils literal notranslate"><span class="pre">calibrate</span></code> performs its usual feasibility and numerical checks.
+The overlap target is moderate: on the default population the calibrated
+propensities lie between about 0.03 and 0.84. Lower values of <code class="docutils literal notranslate"><span class="pre">q</span></code> reach
+much further into the tails; see <code class="docutils literal notranslate"><span class="pre">overlap_bounds</span></code>.
+No downloads, fitted models, or optional dependencies are needed.</p>
+<p class="rubric">Examples</p>
+<p>Construct and sample a calibrated DGP:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(512, 4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">dgp</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(1000, 4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">abs</span><span class="p">(</span><span class="n">dgp</span><span class="o">.</span><span class="n">calibration</span><span class="o">.</span><span class="n">achieved</span><span class="p">[</span><span class="s2">"q"</span><span class="p">]</span> <span class="o">-</span> <span class="n">targets</span><span class="o">.</span><span class="n">q</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-8</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>Change overlap while keeping the same inputs and other scalar targets:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">weaker</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">replace</span><span class="p">(</span><span class="n">targets</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mf">0.06</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">abs</span><span class="p">(</span><span class="n">weaker</span><span class="o">.</span><span class="n">calibration</span><span class="o">.</span><span class="n">achieved</span><span class="p">[</span><span class="s2">"rho_be"</span><span class="p">]</span> <span class="o">-</span> <span class="n">targets</span><span class="o">.</span><span class="n">rho_be</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-8</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="calibration.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Calibration</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">API reference</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026 Mansour T. A. Sharabiani, Alireza S. Mahani, and Alex Bottle
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Population and specification</a><ul>
+<li><a class="reference internal" href="#catesim.EmpiricalPopulation"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation</span></code></a><ul>
+<li><a class="reference internal" href="#catesim.EmpiricalPopulation.mean"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation.mean()</span></code></a></li>
+<li><a class="reference internal" href="#catesim.EmpiricalPopulation.var"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation.var()</span></code></a></li>
+<li><a class="reference internal" href="#catesim.EmpiricalPopulation.cov"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation.cov()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#catesim.Shapes"><code class="docutils literal notranslate"><span class="pre">Shapes</span></code></a></li>
+<li><a class="reference internal" href="#catesim.Targets"><code class="docutils literal notranslate"><span class="pre">Targets</span></code></a></li>
+<li><a class="reference internal" href="#catesim.examples.make_example"><code class="docutils literal notranslate"><span class="pre">make_example()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=8172fab3"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>
