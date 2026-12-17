@@ -7,7 +7,7 @@
         <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/changelog.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Changelog - CateSim 0.5.0.dev0</title>
+        <title>Changelog - CateSim 0.5.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -158,11 +158,7 @@
 
 <a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
 
-<div class="announcement">
-  <aside class="announcement-content">
-     Development preview for CateSim 0.5.0.dev0. Some examples require features beyond the latest PyPI release. 
-  </aside>
-</div>
+
 
 <div class="page">
   <header class="mobile-header">
@@ -172,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">CateSim 0.5.0.dev0</div></a>
+      <a href="index.html"><div class="brand">CateSim 0.5.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0.dev0</span>
+  <span class="sidebar-brand-text">CateSim 0.5.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -265,8 +261,8 @@
         <article role="main" id="furo-main-content">
           <section id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
-<section id="unreleased">
-<h2>Unreleased<a class="headerlink" href="#unreleased" title="Link to this heading">¶</a></h2>
+<section id="id1">
+<h2>0.5.0<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>The <a class="reference external" href="https://asmahani.github.io/cate-simulations-doc/">documentation site</a>
 includes a searchable API reference and eight tutorials. The <code class="docutils literal notranslate"><span class="pre">docs</span></code>
@@ -300,8 +296,8 @@ surface that varies by a few units in the last place no longer gets a
 kurtosis distorted by the rounding of its mean.</p></li>
 </ul>
 </section>
-<section id="id1">
-<h2>0.4.0<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<section id="id2">
+<h2>0.4.0<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">calibrate</span></code> raises <code class="docutils literal notranslate"><span class="pre">CalibrationError</span></code> (status <code class="docutils literal notranslate"><span class="pre">&quot;infeasible&quot;</span></code>), not a plain
 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, when the targets need an assignment, baseline or effect shape
@@ -391,8 +387,8 @@ positive-weight rows has exactly zero variance, so the oracle risk
 as in <code class="docutils literal notranslate"><span class="pre">cate_mse</span></code>.</p></li>
 </ul>
 </section>
-<section id="id2">
-<h2>0.3.0<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h2>0.3.0<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -443,12 +439,12 @@ covariates, from a DGP, a mechanism together with its covariate population.</p><
 </ul>
 </section>
 </section>
-<section id="id3">
-<h2>0.2.0<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h2>0.2.0<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p>This release changes the 0.1.0 fitting API, including the name of the fitting
 function.</p>
-<section id="id4">
-<h3>Added<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id5">
+<h3>Added<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">catesim.from_surfaces</span></code> represents a supplied mechanism, given as conditional
 functions on the population rows in original units. It measures the nine
@@ -490,8 +486,8 @@ constructors accept array-likes. mypy is part of the <code class="docutils liter
 configured in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.</p></li>
 </ul>
 </section>
-<section id="id5">
-<h3>Changed (breaking)<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<h3>Changed (breaking)<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">catesim.fitting.fit_truth_assisted</span></code> is renamed <code class="docutils literal notranslate"><span class="pre">fit_surfaces</span></code> and gains
 <code class="docutils literal notranslate"><span class="pre">baseline=&quot;control&quot;</span></code> (the new default) or <code class="docutils literal notranslate"><span class="pre">&quot;pooled&quot;</span></code>. The control fit
@@ -548,8 +544,8 @@ generally positive on a finite support, not only when scores are tied.</p></li>
 </ul>
 </section>
 </section>
-<section id="id6">
-<h2>0.1.0<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<section id="id7">
+<h2>0.1.0<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <p>First public release of CateSim. Calibrate a conditional average treatment effect
 mechanism from a finite covariate population, deterministic input shapes, and
 nine scientific targets, then sample it. Optional truth-assisted fitting is
@@ -605,22 +601,22 @@ available as the <code class="docutils literal notranslate"><span class="pre">fi
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Changelog</a><ul>
-<li><a class="reference internal" href="#unreleased">Unreleased</a></li>
-<li><a class="reference internal" href="#id1">0.4.0</a></li>
-<li><a class="reference internal" href="#id2">0.3.0</a><ul>
+<li><a class="reference internal" href="#id1">0.5.0</a></li>
+<li><a class="reference internal" href="#id2">0.4.0</a></li>
+<li><a class="reference internal" href="#id3">0.3.0</a><ul>
 <li><a class="reference internal" href="#added">Added</a></li>
 <li><a class="reference internal" href="#changed-breaking">Changed (breaking)</a></li>
 <li><a class="reference internal" href="#documentation">Documentation</a></li>
 <li><a class="reference internal" href="#changed">Changed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id3">0.2.0</a><ul>
-<li><a class="reference internal" href="#id4">Added</a></li>
-<li><a class="reference internal" href="#id5">Changed (breaking)</a></li>
+<li><a class="reference internal" href="#id4">0.2.0</a><ul>
+<li><a class="reference internal" href="#id5">Added</a></li>
+<li><a class="reference internal" href="#id6">Changed (breaking)</a></li>
 <li><a class="reference internal" href="#fixed">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id6">0.1.0</a></li>
+<li><a class="reference internal" href="#id7">0.1.0</a></li>
 </ul>
 </li>
 </ul>
@@ -632,7 +628,7 @@ available as the <code class="docutils literal notranslate"><span class="pre">fi
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=8172fab3"></script>
+</div><script src="_static/documentation_options.js?v=67b26ddf"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
