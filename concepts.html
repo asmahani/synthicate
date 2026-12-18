@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Construct a DGP from scratch" href="tutorials/construct.html"><link rel="prev" title="Installation and quick start" href="start.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/concepts.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/concepts.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Concepts and targets - CateSim 0.5.0</title>
+        <title>Concepts and targets - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -316,7 +316,7 @@ size or random seed leaves the targets and the true effects unchanged.</p>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">None</span></code> for a correlation that is undefined because a surface is
 constant. Use <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> to let a correlation take its realized value.
-For constraints on each target see <a class="reference internal" href="api/specification.html#catesim.Targets" title="catesim.Targets"><code class="xref py py-class docutils literal notranslate"><span class="pre">catesim.Targets</span></code></a>.</p>
+For constraints on each target see <a class="reference internal" href="api/specification.html#synthicate.Targets" title="synthicate.Targets"><code class="xref py py-class docutils literal notranslate"><span class="pre">synthicate.Targets</span></code></a>.</p>
 </section>
 <section id="outcome-units">
 <h2>Outcome units<a class="headerlink" href="#outcome-units" title="Link to this heading">¶</a></h2>
@@ -336,12 +336,12 @@ and the corresponding conditional functions.</p>
 The largest possible value occurs when every row has the same
 assignment probability. The smallest attainable overlap depends on
 the assignment score, its ties and any required propensity range.
-Check <a class="reference internal" href="api/calibration.html#catesim.overlap_bounds" title="catesim.overlap_bounds"><code class="xref py py-func docutils literal notranslate"><span class="pre">catesim.overlap_bounds()</span></code></a> before designing a grid.</p>
+Check <a class="reference internal" href="api/calibration.html#synthicate.overlap_bounds" title="synthicate.overlap_bounds"><code class="xref py py-func docutils literal notranslate"><span class="pre">synthicate.overlap_bounds()</span></code></a> before designing a grid.</p>
 <p>The three correlations must also be jointly feasible. For example, if
 the standardized baseline equals the standardized propensity, both
 have the same correlation with the CATE. Even compatible correlations
 can require variation that the chosen shapes cannot provide.</p>
-<p><a class="reference internal" href="api/calibration.html#catesim.CalibrationError" title="catesim.CalibrationError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">catesim.CalibrationError</span></code></a> distinguishes infeasible requests
+<p><a class="reference internal" href="api/calibration.html#synthicate.CalibrationError" title="synthicate.CalibrationError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">synthicate.CalibrationError</span></code></a> distinguishes infeasible requests
 from numerical failures. For a successful calibration, check
 <code class="docutils literal notranslate"><span class="pre">dgp.calibration.achieved</span></code> against the requested targets and inspect
 <code class="docutils literal notranslate"><span class="pre">shape_retention</span></code> to see how closely the final functions track the inputs.</p>
@@ -419,7 +419,7 @@ from numerical failures. For a successful calibration, check
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="_static/documentation_options.js?v=50f829f1"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

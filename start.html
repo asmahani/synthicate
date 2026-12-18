@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Concepts and targets" href="concepts.html"><link rel="prev" title="CateSim" href="index.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/start.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Concepts and targets" href="concepts.html"><link rel="prev" title="SYNTHICATE" href="index.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/start.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Installation and quick start - CateSim 0.5.0</title>
+        <title>Installation and quick start - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -261,16 +261,16 @@
         <article role="main" id="furo-main-content">
           <section id="installation-and-quick-start">
 <h1>Installation and quick start<a class="headerlink" href="#installation-and-quick-start" title="Link to this heading">¶</a></h1>
-<p>These pages cover version 0.5.0. The commands below install
+<p>These pages cover version 0.6.0. The commands below install
 the latest PyPI release. For a development version, install from the
 matching source directory with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[fit]&quot;</span></code>.</p>
-<p>CateSim requires Python 3.11 or later. Install the core package for
+<p>SYNTHICATE requires Python 3.11 or later. Install the core package for
 calibration, simulation and evaluation.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>catesim
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>synthicate
 </pre></div>
 </div>
 <p>To fit mechanisms to observations, install the optional dependencies.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'catesim[fit]'</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'synthicate[fit]'</span>
 </pre></div>
 </div>
 <section id="quick-start">
@@ -279,8 +279,8 @@ calibration, simulation and evaluation.</p>
 evaluate a simple predictor that assigns the same treatment effect
 to everyone. This example needs no downloads or external data.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">cate_mse</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">cate_mse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 
 <span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">(</span><span class="n">population_size</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
 <span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
@@ -380,7 +380,7 @@ the nine targets and their units.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="_static/documentation_options.js?v=50f829f1"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Fit a mechanism to observations" href="observational.html"><link rel="prev" title="Evaluate CATE predictions" href="evaluation.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/tutorials/import.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/tutorials/import.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Import a supplied mechanism - CateSim 0.5.0</title>
+        <title>Import a supplied mechanism - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="../index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -266,7 +266,7 @@ units. <code class="docutils literal notranslate"><span class="pre">from_surface
 reconstructs the mechanism, and returns a DGP in the same units. It needs
 only the core dependencies.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span><span class="p">,</span> <span class="n">from_surfaces</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span><span class="p">,</span> <span class="n">from_surfaces</span>
 
 <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 <span class="n">population</span> <span class="o">=</span> <span class="n">EmpiricalPopulation</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
@@ -291,9 +291,9 @@ shapes support only the declared covariate rows. Both <code class="docutils lite
 <code class="docutils literal notranslate"><span class="pre">with_shapes</span></code> preserve the supplied units. See <code class="docutils literal notranslate"><span class="pre">help(from_surfaces)</span></code>.</p>
 <section id="related-api">
 <h2>Related API<a class="headerlink" href="#related-api" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="../api/fitting.html#catesim.from_surfaces" title="catesim.from_surfaces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_surfaces</span></code></a> ·
-<a class="reference internal" href="../api/mechanism.html#catesim.DGP.truth" title="catesim.DGP.truth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">truth</span></code></a> ·
-<a class="reference internal" href="../api/mechanism.html#catesim.Truth" title="catesim.Truth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Truth</span></code></a></p>
+<p><a class="reference internal" href="../api/fitting.html#synthicate.from_surfaces" title="synthicate.from_surfaces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_surfaces</span></code></a> ·
+<a class="reference internal" href="../api/mechanism.html#synthicate.DGP.truth" title="synthicate.DGP.truth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">truth</span></code></a> ·
+<a class="reference internal" href="../api/mechanism.html#synthicate.Truth" title="synthicate.Truth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Truth</span></code></a></p>
 </section>
 </section>
 
@@ -365,7 +365,7 @@ shapes support only the declared covariate rows. Both <code class="docutils lite
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="../_static/documentation_options.js?v=50f829f1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

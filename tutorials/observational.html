@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Introduce confounding in a randomized trial" href="trial.html"><link rel="prev" title="Import a supplied mechanism" href="import.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/tutorials/observational.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/tutorials/observational.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Fit a mechanism to observations - CateSim 0.5.0</title>
+        <title>Fit a mechanism to observations - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="../index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -261,7 +261,7 @@
         <article role="main" id="furo-main-content">
           <section id="fit-a-mechanism-to-observations">
 <h1>Fit a mechanism to observations<a class="headerlink" href="#fit-a-mechanism-to-observations" title="Link to this heading">¶</a></h1>
-<p>Install the optional fitting dependencies with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">'catesim[fit]'</span></code>.</p>
+<p>Install the optional fitting dependencies with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">'synthicate[fit]'</span></code>.</p>
 <p>You can test a CATE estimator without knowing the true CATE in the data.
 Choose an effect you want the estimator to recover and simulate new
 treatments and outcomes on the observed covariates. If a benchmark
@@ -301,8 +301,8 @@ provides the true effect, you can supply it directly.</p>
 rows, so your choice of effect cannot influence that fit. Here the
 hypothesis is that effects increase with the third covariate.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span><span class="p">,</span> <span class="n">cate_mse_decomposition</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim.fitting</span><span class="w"> </span><span class="kn">import</span> <span class="n">fit_surfaces</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span><span class="p">,</span> <span class="n">cate_mse_decomposition</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.fitting</span><span class="w"> </span><span class="kn">import</span> <span class="n">fit_surfaces</span>
 
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
@@ -333,9 +333,9 @@ the spread. Sweep <code class="docutils literal notranslate"><span class="pre">d
 <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">*</span> <span class="pre">cate(X)</span></code> lets both arms inform the control mean. A hypothesized
 effect can leave treatment differences in that adjusted outcome, so
 reserve <code class="docutils literal notranslate"><span class="pre">baseline=&quot;pooled&quot;</span></code> for a known effect.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim.fitting</span><span class="w"> </span><span class="kn">import</span> <span class="n">fit_surfaces</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.fitting</span><span class="w"> </span><span class="kn">import</span> <span class="n">fit_surfaces</span>
 
 <span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">(</span><span class="n">population_size</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
 <span class="n">source</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
@@ -373,9 +373,9 @@ will work best on the original data.</p>
 </section>
 <section id="related-api">
 <h2>Related API<a class="headerlink" href="#related-api" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="../api/fitting.html#catesim.fitting.fit_surfaces" title="catesim.fitting.fit_surfaces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_surfaces</span></code></a> ·
-<a class="reference internal" href="../api/fitting.html#catesim.from_surfaces" title="catesim.from_surfaces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_surfaces</span></code></a> ·
-<a class="reference internal" href="../api/diagnostics.html#catesim.sample_diagnostics" title="catesim.sample_diagnostics"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_diagnostics</span></code></a></p>
+<p><a class="reference internal" href="../api/fitting.html#synthicate.fitting.fit_surfaces" title="synthicate.fitting.fit_surfaces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_surfaces</span></code></a> ·
+<a class="reference internal" href="../api/fitting.html#synthicate.from_surfaces" title="synthicate.from_surfaces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_surfaces</span></code></a> ·
+<a class="reference internal" href="../api/diagnostics.html#synthicate.sample_diagnostics" title="synthicate.sample_diagnostics"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_diagnostics</span></code></a></p>
 </section>
 </section>
 
@@ -450,7 +450,7 @@ will work best on the original data.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="../_static/documentation_options.js?v=50f829f1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

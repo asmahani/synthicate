@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Importing and fitting" href="fitting.html"><link rel="prev" title="Diagnostics" href="diagnostics.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/api/evaluation.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/api/evaluation.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Evaluation metrics - CateSim 0.5.0</title>
+        <title>Evaluation metrics - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="../index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -262,8 +262,8 @@
           <section id="evaluation-metrics">
 <h1>Evaluation metrics<a class="headerlink" href="#evaluation-metrics" title="Link to this heading">¶</a></h1>
 <dl class="py function">
-<dt class="sig sig-object py" id="catesim.cate_mse">
-<span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">cate_mse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prediction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.cate_mse" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.cate_mse">
+<span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">cate_mse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prediction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.cate_mse" title="Link to this definition">¶</a></dt>
 <dd><p>Mean squared error of a CATE prediction under <code class="docutils literal notranslate"><span class="pre">weights</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -290,15 +290,15 @@ truth and predictions are on all population rows. On sampled rows, omitting
 weights instead evaluates their empirical mean error. State the evaluation
 law explicitly when comparing results.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">cate_mse</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">cate_mse</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">cate_mse</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 <span class="go">3.25</span>
 </pre></div>
 </div>
 <p>The example DGP's constant-at-ATE predictor has loss <code class="docutils literal notranslate"><span class="pre">s_tau**2</span></code>:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">prediction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">population</span><span class="o">.</span><span class="n">X</span><span class="p">),</span> <span class="n">targets</span><span class="o">.</span><span class="n">delta</span><span class="p">)</span>
@@ -310,8 +310,8 @@ law explicitly when comparing results.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="catesim.cate_mse_decomposition">
-<span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">cate_mse_decomposition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prediction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.cate_mse_decomposition" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.cate_mse_decomposition">
+<span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">cate_mse_decomposition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prediction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.cate_mse_decomposition" title="Link to this definition">¶</a></dt>
 <dd><p>Bias, variance, and covariance terms of the CATE risk under <code class="docutils literal notranslate"><span class="pre">weights</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -379,7 +379,7 @@ underflow. <code class="docutils literal notranslate"><span class="pre">correlat
 the prediction improves on that constant exactly when <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">covariance</span></code>
 exceeds <code class="docutils literal notranslate"><span class="pre">prediction_var</span></code>, that is, when <code class="docutils literal notranslate"><span class="pre">slope</span></code> exceeds one half.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">cate_mse_decomposition</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">cate_mse_decomposition</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">terms</span> <span class="o">=</span> <span class="n">cate_mse_decomposition</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">terms</span><span class="p">[</span><span class="s2">"mse"</span><span class="p">],</span> <span class="n">terms</span><span class="p">[</span><span class="s2">"bias"</span><span class="p">],</span> <span class="n">terms</span><span class="p">[</span><span class="s2">"truth_var"</span><span class="p">],</span> <span class="n">terms</span><span class="p">[</span><span class="s2">"slope"</span><span class="p">]</span>
 <span class="go">(3.25, -1.75, 0.75, 2.0)</span>
@@ -396,8 +396,8 @@ exceeds <code class="docutils literal notranslate"><span class="pre">prediction_
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="catesim.policy_regret">
-<span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">policy_regret</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prediction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.policy_regret" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.policy_regret">
+<span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">policy_regret</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prediction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.policy_regret" title="Link to this definition">¶</a></dt>
 <dd><p>Regret of treating when the predicted effect exceeds a threshold.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -421,7 +421,7 @@ including agreements, which cost zero.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">policy_regret</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">policy_regret</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">policy_regret</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 <span class="go">1.75</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">policy_regret</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">threshold</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -431,8 +431,8 @@ including agreements, which cost zero.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="catesim.targeting_gain">
-<span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">targeting_gain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prediction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fraction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.targeting_gain" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.targeting_gain">
+<span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">targeting_gain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">truth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prediction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fraction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.targeting_gain" title="Link to this definition">¶</a></dt>
 <dd><p>Gain in mean true effect from targeting the highest predicted effects.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -457,7 +457,7 @@ the true effects as scores at the same fraction.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">targeting_gain</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">targeting_gain</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">targeting_gain</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="p">[</span><span class="s2">"gain"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"oracle_gain"</span><span class="p">]</span>
 <span class="go">(0.5, 2.0)</span>
@@ -523,10 +523,10 @@ the true effects as scores at the same fraction.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Evaluation metrics</a><ul>
-<li><a class="reference internal" href="#catesim.cate_mse"><code class="docutils literal notranslate"><span class="pre">cate_mse()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.cate_mse_decomposition"><code class="docutils literal notranslate"><span class="pre">cate_mse_decomposition()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.policy_regret"><code class="docutils literal notranslate"><span class="pre">policy_regret()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.targeting_gain"><code class="docutils literal notranslate"><span class="pre">targeting_gain()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.cate_mse"><code class="docutils literal notranslate"><span class="pre">cate_mse()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.cate_mse_decomposition"><code class="docutils literal notranslate"><span class="pre">cate_mse_decomposition()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.policy_regret"><code class="docutils literal notranslate"><span class="pre">policy_regret()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.targeting_gain"><code class="docutils literal notranslate"><span class="pre">targeting_gain()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -538,7 +538,7 @@ the true effects as scores at the same fraction.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="../_static/documentation_options.js?v=50f829f1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

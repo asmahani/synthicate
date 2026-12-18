@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Draw paired and nested samples" href="sampling.html"><link rel="prev" title="Change targets or shapes" href="changes.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/tutorials/overlap.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/tutorials/overlap.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Control overlap and prevalence - CateSim 0.5.0</title>
+        <title>Control overlap and prevalence - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="../index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -264,7 +264,7 @@
 <p>Suppose you want to compare estimators when 10%, 30%, or 50% of the
 population receives treatment. How should you set overlap at each
 prevalence?</p>
-<p>CateSim defines overlap as <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">E[e(X)</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">e(X))]</span></code>, where <code class="docutils literal notranslate"><span class="pre">e(X)</span></code> is
+<p>SYNTHICATE defines overlap as <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">E[e(X)</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">e(X))]</span></code>, where <code class="docutils literal notranslate"><span class="pre">e(X)</span></code> is
 the propensity. At prevalence <code class="docutils literal notranslate"><span class="pre">pi</span></code>, the largest possible value of <code class="docutils literal notranslate"><span class="pre">q</span></code> is
 <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">pi)</span></code>, attained under constant assignment probability. This
 maximum rises from 0.09 to 0.25 across the proposed comparison.</p>
@@ -273,8 +273,8 @@ maximum rises from 0.09 to 0.25 across the proposed comparison.</p>
 <p>The packaged example has <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">=</span> <span class="pre">0.3</span></code> and <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">0.18</span></code>, so it achieves about
 86% of the maximum. Keep that fraction at each prevalence and check
 the lower bound for the assignment score before calibrating.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">overlap_bounds</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">overlap_bounds</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 
 <span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="n">anchor</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
@@ -294,8 +294,8 @@ the lower bound for the assignment score before calibrating.</p>
 <p>For a common <code class="docutils literal notranslate"><span class="pre">q</span></code>, intersect the attainable intervals. If the largest
 lower bound reaches the smallest upper bound, these prevalences have
 no common interior value for this assignment score.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">overlap_bounds</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">overlap_bounds</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 
 <span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="n">anchor</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
@@ -375,8 +375,8 @@ With uniform weights it is the fraction of rows meeting either condition.</p>
 <code class="docutils literal notranslate"><span class="pre">CalibrationError</span></code> when a positive-weight row falls outside it, and
 <code class="docutils literal notranslate"><span class="pre">overlap_bounds</span></code> gives the least overlap that stays inside the interval.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">overlap_bounds</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">overlap_bounds</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 
 <span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="n">limits</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">)</span>
@@ -391,9 +391,9 @@ possible. <code class="docutils literal notranslate"><span class="pre">with_targ
 </section>
 <section id="related-api">
 <h2>Related API<a class="headerlink" href="#related-api" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="../api/calibration.html#catesim.overlap_bounds" title="catesim.overlap_bounds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">overlap_bounds</span></code></a> ·
-<a class="reference internal" href="../api/mechanism.html#catesim.DGP.with_targets" title="catesim.DGP.with_targets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">with_targets</span></code></a> ·
-<a class="reference internal" href="../api/calibration.html#catesim.CalibrationError" title="catesim.CalibrationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CalibrationError</span></code></a></p>
+<p><a class="reference internal" href="../api/calibration.html#synthicate.overlap_bounds" title="synthicate.overlap_bounds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">overlap_bounds</span></code></a> ·
+<a class="reference internal" href="../api/mechanism.html#synthicate.DGP.with_targets" title="synthicate.DGP.with_targets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">with_targets</span></code></a> ·
+<a class="reference internal" href="../api/calibration.html#synthicate.CalibrationError" title="synthicate.CalibrationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CalibrationError</span></code></a></p>
 </section>
 </section>
 
@@ -469,7 +469,7 @@ possible. <code class="docutils literal notranslate"><span class="pre">with_targ
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="../_static/documentation_options.js?v=50f829f1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

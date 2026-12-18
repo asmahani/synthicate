@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Population and specification" href="specification.html"><link rel="prev" title="Introduce confounding in a randomized trial" href="../tutorials/trial.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/api/index.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/api/index.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>API reference - CateSim 0.5.0</title>
+        <title>API reference - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="../index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -261,26 +261,26 @@
         <article role="main" id="furo-main-content">
           <section id="api-reference">
 <h1>API reference<a class="headerlink" href="#api-reference" title="Link to this heading">¶</a></h1>
-<p>Import the core classes and functions from <code class="docutils literal notranslate"><span class="pre">catesim</span></code>. The example factory
-lives in <code class="docutils literal notranslate"><span class="pre">catesim.examples</span></code> and the optional fitting interface in
-<code class="docutils literal notranslate"><span class="pre">catesim.fitting</span></code>.</p>
+<p>Import the core classes and functions from <code class="docutils literal notranslate"><span class="pre">synthicate</span></code>. The example factory
+lives in <code class="docutils literal notranslate"><span class="pre">synthicate.examples</span></code> and the optional fitting interface in
+<code class="docutils literal notranslate"><span class="pre">synthicate.fitting</span></code>.</p>
 <dl class="simple">
-<dt><a class="reference internal" href="specification.html"><span class="doc">Population and specification</span></a></dt><dd><p><a class="reference internal" href="specification.html#catesim.EmpiricalPopulation" title="catesim.EmpiricalPopulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">EmpiricalPopulation</span></code></a>, <a class="reference internal" href="specification.html#catesim.Shapes" title="catesim.Shapes"><code class="xref py py-class docutils literal notranslate"><span class="pre">Shapes</span></code></a>, <a class="reference internal" href="specification.html#catesim.Targets" title="catesim.Targets"><code class="xref py py-class docutils literal notranslate"><span class="pre">Targets</span></code></a>,
-<a class="reference internal" href="specification.html#catesim.examples.make_example" title="catesim.examples.make_example"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_example()</span></code></a></p>
+<dt><a class="reference internal" href="specification.html"><span class="doc">Population and specification</span></a></dt><dd><p><a class="reference internal" href="specification.html#synthicate.EmpiricalPopulation" title="synthicate.EmpiricalPopulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">EmpiricalPopulation</span></code></a>, <a class="reference internal" href="specification.html#synthicate.Shapes" title="synthicate.Shapes"><code class="xref py py-class docutils literal notranslate"><span class="pre">Shapes</span></code></a>, <a class="reference internal" href="specification.html#synthicate.Targets" title="synthicate.Targets"><code class="xref py py-class docutils literal notranslate"><span class="pre">Targets</span></code></a>,
+<a class="reference internal" href="specification.html#synthicate.examples.make_example" title="synthicate.examples.make_example"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_example()</span></code></a></p>
 </dd>
-<dt><a class="reference internal" href="calibration.html"><span class="doc">Calibration</span></a></dt><dd><p><a class="reference internal" href="calibration.html#catesim.calibrate" title="catesim.calibrate"><code class="xref py py-func docutils literal notranslate"><span class="pre">calibrate()</span></code></a>, <a class="reference internal" href="calibration.html#catesim.overlap_bounds" title="catesim.overlap_bounds"><code class="xref py py-func docutils literal notranslate"><span class="pre">overlap_bounds()</span></code></a>, <a class="reference internal" href="calibration.html#catesim.CalibrationReport" title="catesim.CalibrationReport"><code class="xref py py-class docutils literal notranslate"><span class="pre">CalibrationReport</span></code></a>,
-<a class="reference internal" href="calibration.html#catesim.CalibrationError" title="catesim.CalibrationError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">CalibrationError</span></code></a></p>
+<dt><a class="reference internal" href="calibration.html"><span class="doc">Calibration</span></a></dt><dd><p><a class="reference internal" href="calibration.html#synthicate.calibrate" title="synthicate.calibrate"><code class="xref py py-func docutils literal notranslate"><span class="pre">calibrate()</span></code></a>, <a class="reference internal" href="calibration.html#synthicate.overlap_bounds" title="synthicate.overlap_bounds"><code class="xref py py-func docutils literal notranslate"><span class="pre">overlap_bounds()</span></code></a>, <a class="reference internal" href="calibration.html#synthicate.CalibrationReport" title="synthicate.CalibrationReport"><code class="xref py py-class docutils literal notranslate"><span class="pre">CalibrationReport</span></code></a>,
+<a class="reference internal" href="calibration.html#synthicate.CalibrationError" title="synthicate.CalibrationError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">CalibrationError</span></code></a></p>
 </dd>
-<dt><a class="reference internal" href="mechanism.html"><span class="doc">DGP and sampling</span></a></dt><dd><p><a class="reference internal" href="mechanism.html#catesim.DGP" title="catesim.DGP"><code class="xref py py-class docutils literal notranslate"><span class="pre">DGP</span></code></a>, <a class="reference internal" href="mechanism.html#catesim.Truth" title="catesim.Truth"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truth</span></code></a>, <a class="reference internal" href="mechanism.html#catesim.Dataset" title="catesim.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>,
-<a class="reference internal" href="mechanism.html#catesim.draw_randomness" title="catesim.draw_randomness"><code class="xref py py-func docutils literal notranslate"><span class="pre">draw_randomness()</span></code></a>, <a class="reference internal" href="mechanism.html#catesim.RandomDraws" title="catesim.RandomDraws"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomDraws</span></code></a></p>
+<dt><a class="reference internal" href="mechanism.html"><span class="doc">DGP and sampling</span></a></dt><dd><p><a class="reference internal" href="mechanism.html#synthicate.DGP" title="synthicate.DGP"><code class="xref py py-class docutils literal notranslate"><span class="pre">DGP</span></code></a>, <a class="reference internal" href="mechanism.html#synthicate.Truth" title="synthicate.Truth"><code class="xref py py-class docutils literal notranslate"><span class="pre">Truth</span></code></a>, <a class="reference internal" href="mechanism.html#synthicate.Dataset" title="synthicate.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>,
+<a class="reference internal" href="mechanism.html#synthicate.draw_randomness" title="synthicate.draw_randomness"><code class="xref py py-func docutils literal notranslate"><span class="pre">draw_randomness()</span></code></a>, <a class="reference internal" href="mechanism.html#synthicate.RandomDraws" title="synthicate.RandomDraws"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomDraws</span></code></a></p>
 </dd>
-<dt><a class="reference internal" href="diagnostics.html"><span class="doc">Diagnostics</span></a></dt><dd><p><a class="reference internal" href="diagnostics.html#catesim.DGP.summary" title="catesim.DGP.summary"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DGP.summary()</span></code></a>, <a class="reference internal" href="diagnostics.html#catesim.DGP.characteristics" title="catesim.DGP.characteristics"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DGP.characteristics()</span></code></a>, <a class="reference internal" href="diagnostics.html#catesim.DGP.approximation" title="catesim.DGP.approximation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DGP.approximation()</span></code></a>,
-<a class="reference internal" href="diagnostics.html#catesim.linear_basis" title="catesim.linear_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_basis()</span></code></a>, <a class="reference internal" href="diagnostics.html#catesim.sample_diagnostics" title="catesim.sample_diagnostics"><code class="xref py py-func docutils literal notranslate"><span class="pre">sample_diagnostics()</span></code></a></p>
+<dt><a class="reference internal" href="diagnostics.html"><span class="doc">Diagnostics</span></a></dt><dd><p><a class="reference internal" href="diagnostics.html#synthicate.DGP.summary" title="synthicate.DGP.summary"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DGP.summary()</span></code></a>, <a class="reference internal" href="diagnostics.html#synthicate.DGP.characteristics" title="synthicate.DGP.characteristics"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DGP.characteristics()</span></code></a>, <a class="reference internal" href="diagnostics.html#synthicate.DGP.approximation" title="synthicate.DGP.approximation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DGP.approximation()</span></code></a>,
+<a class="reference internal" href="diagnostics.html#synthicate.linear_basis" title="synthicate.linear_basis"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_basis()</span></code></a>, <a class="reference internal" href="diagnostics.html#synthicate.sample_diagnostics" title="synthicate.sample_diagnostics"><code class="xref py py-func docutils literal notranslate"><span class="pre">sample_diagnostics()</span></code></a></p>
 </dd>
-<dt><a class="reference internal" href="evaluation.html"><span class="doc">Evaluation metrics</span></a></dt><dd><p><a class="reference internal" href="evaluation.html#catesim.cate_mse" title="catesim.cate_mse"><code class="xref py py-func docutils literal notranslate"><span class="pre">cate_mse()</span></code></a>, <a class="reference internal" href="evaluation.html#catesim.cate_mse_decomposition" title="catesim.cate_mse_decomposition"><code class="xref py py-func docutils literal notranslate"><span class="pre">cate_mse_decomposition()</span></code></a>,
-<a class="reference internal" href="evaluation.html#catesim.policy_regret" title="catesim.policy_regret"><code class="xref py py-func docutils literal notranslate"><span class="pre">policy_regret()</span></code></a>, <a class="reference internal" href="evaluation.html#catesim.targeting_gain" title="catesim.targeting_gain"><code class="xref py py-func docutils literal notranslate"><span class="pre">targeting_gain()</span></code></a></p>
+<dt><a class="reference internal" href="evaluation.html"><span class="doc">Evaluation metrics</span></a></dt><dd><p><a class="reference internal" href="evaluation.html#synthicate.cate_mse" title="synthicate.cate_mse"><code class="xref py py-func docutils literal notranslate"><span class="pre">cate_mse()</span></code></a>, <a class="reference internal" href="evaluation.html#synthicate.cate_mse_decomposition" title="synthicate.cate_mse_decomposition"><code class="xref py py-func docutils literal notranslate"><span class="pre">cate_mse_decomposition()</span></code></a>,
+<a class="reference internal" href="evaluation.html#synthicate.policy_regret" title="synthicate.policy_regret"><code class="xref py py-func docutils literal notranslate"><span class="pre">policy_regret()</span></code></a>, <a class="reference internal" href="evaluation.html#synthicate.targeting_gain" title="synthicate.targeting_gain"><code class="xref py py-func docutils literal notranslate"><span class="pre">targeting_gain()</span></code></a></p>
 </dd>
-<dt><a class="reference internal" href="fitting.html"><span class="doc">Importing and fitting</span></a></dt><dd><p><a class="reference internal" href="fitting.html#catesim.from_surfaces" title="catesim.from_surfaces"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_surfaces()</span></code></a>, <a class="reference internal" href="fitting.html#catesim.fitting.fit_surfaces" title="catesim.fitting.fit_surfaces"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_surfaces()</span></code></a></p>
+<dt><a class="reference internal" href="fitting.html"><span class="doc">Importing and fitting</span></a></dt><dd><p><a class="reference internal" href="fitting.html#synthicate.from_surfaces" title="synthicate.from_surfaces"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_surfaces()</span></code></a>, <a class="reference internal" href="fitting.html#synthicate.fitting.fit_surfaces" title="synthicate.fitting.fit_surfaces"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_surfaces()</span></code></a></p>
 </dd>
 </dl>
 <p>Find a class, function or method in the <a class="reference internal" href="../genindex.html"><span class="std std-ref">Index</span></a>.</p>
@@ -337,7 +337,7 @@ lives in <code class="docutils literal notranslate"><span class="pre">catesim.ex
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="../_static/documentation_options.js?v=50f829f1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

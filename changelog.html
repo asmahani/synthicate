@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="prev" title="Importing and fitting" href="api/fitting.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/changelog.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/changelog.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Changelog - CateSim 0.5.0</title>
+        <title>Changelog - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -262,7 +262,20 @@
           <section id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<h2>0.5.0<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2>0.6.0<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>The package is renamed SYNTHICATE. Install it with
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">synthicate</span></code> and import it as <code class="docutils literal notranslate"><span class="pre">synthicate</span></code>; the API is
+otherwise unchanged. Versions up to 0.5.0 remain on PyPI as <code class="docutils literal notranslate"><span class="pre">catesim</span></code>.
+The description now reads &quot;Target-controlled synthetic data generation
+for investigating conditional average treatment effect estimators&quot;. The README notes that calibration here means
+matching declared population targets, not calibrating a prediction model.</p></li>
+<li><p>The documentation moved to <a class="reference external" href="https://asmahani.github.io/synthicate/">https://asmahani.github.io/synthicate/</a>. The
+former address redirects there, including deep links.</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>0.5.0<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>The <a class="reference external" href="https://asmahani.github.io/cate-simulations-doc/">documentation site</a>
 includes a searchable API reference and eight tutorials. The <code class="docutils literal notranslate"><span class="pre">docs</span></code>
@@ -296,8 +309,8 @@ surface that varies by a few units in the last place no longer gets a
 kurtosis distorted by the rounding of its mean.</p></li>
 </ul>
 </section>
-<section id="id2">
-<h2>0.4.0<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h2>0.4.0<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">calibrate</span></code> raises <code class="docutils literal notranslate"><span class="pre">CalibrationError</span></code> (status <code class="docutils literal notranslate"><span class="pre">&quot;infeasible&quot;</span></code>), not a plain
 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, when the targets need an assignment, baseline or effect shape
@@ -387,8 +400,8 @@ positive-weight rows has exactly zero variance, so the oracle risk
 as in <code class="docutils literal notranslate"><span class="pre">cate_mse</span></code>.</p></li>
 </ul>
 </section>
-<section id="id3">
-<h2>0.3.0<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h2>0.3.0<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -439,12 +452,12 @@ covariates, from a DGP, a mechanism together with its covariate population.</p><
 </ul>
 </section>
 </section>
-<section id="id4">
-<h2>0.2.0<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h2>0.2.0<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>This release changes the 0.1.0 fitting API, including the name of the fitting
 function.</p>
-<section id="id5">
-<h3>Added<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<h3>Added<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">catesim.from_surfaces</span></code> represents a supplied mechanism, given as conditional
 functions on the population rows in original units. It measures the nine
@@ -486,8 +499,8 @@ constructors accept array-likes. mypy is part of the <code class="docutils liter
 configured in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.</p></li>
 </ul>
 </section>
-<section id="id6">
-<h3>Changed (breaking)<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<h3>Changed (breaking)<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">catesim.fitting.fit_truth_assisted</span></code> is renamed <code class="docutils literal notranslate"><span class="pre">fit_surfaces</span></code> and gains
 <code class="docutils literal notranslate"><span class="pre">baseline=&quot;control&quot;</span></code> (the new default) or <code class="docutils literal notranslate"><span class="pre">&quot;pooled&quot;</span></code>. The control fit
@@ -544,8 +557,8 @@ generally positive on a finite support, not only when scores are tied.</p></li>
 </ul>
 </section>
 </section>
-<section id="id7">
-<h2>0.1.0<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<h2>0.1.0<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
 <p>First public release of CateSim. Calibrate a conditional average treatment effect
 mechanism from a finite covariate population, deterministic input shapes, and
 nine scientific targets, then sample it. Optional truth-assisted fitting is
@@ -601,22 +614,23 @@ available as the <code class="docutils literal notranslate"><span class="pre">fi
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Changelog</a><ul>
-<li><a class="reference internal" href="#id1">0.5.0</a></li>
-<li><a class="reference internal" href="#id2">0.4.0</a></li>
-<li><a class="reference internal" href="#id3">0.3.0</a><ul>
+<li><a class="reference internal" href="#id1">0.6.0</a></li>
+<li><a class="reference internal" href="#id2">0.5.0</a></li>
+<li><a class="reference internal" href="#id3">0.4.0</a></li>
+<li><a class="reference internal" href="#id4">0.3.0</a><ul>
 <li><a class="reference internal" href="#added">Added</a></li>
 <li><a class="reference internal" href="#changed-breaking">Changed (breaking)</a></li>
 <li><a class="reference internal" href="#documentation">Documentation</a></li>
 <li><a class="reference internal" href="#changed">Changed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id4">0.2.0</a><ul>
-<li><a class="reference internal" href="#id5">Added</a></li>
-<li><a class="reference internal" href="#id6">Changed (breaking)</a></li>
+<li><a class="reference internal" href="#id5">0.2.0</a><ul>
+<li><a class="reference internal" href="#id6">Added</a></li>
+<li><a class="reference internal" href="#id7">Changed (breaking)</a></li>
 <li><a class="reference internal" href="#fixed">Fixed</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id7">0.1.0</a></li>
+<li><a class="reference internal" href="#id8">0.1.0</a></li>
 </ul>
 </li>
 </ul>
@@ -628,7 +642,7 @@ available as the <code class="docutils literal notranslate"><span class="pre">fi
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="_static/documentation_options.js?v=50f829f1"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Calibration" href="calibration.html"><link rel="prev" title="API reference" href="index.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/api/specification.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/api/specification.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Population and specification - CateSim 0.5.0</title>
+        <title>Population and specification - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="../index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -262,8 +262,8 @@
           <section id="population-and-specification">
 <h1>Population and specification<a class="headerlink" href="#population-and-specification" title="Link to this heading">¶</a></h1>
 <dl class="py class">
-<dt class="sig sig-object py" id="catesim.EmpiricalPopulation">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">EmpiricalPopulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'supplied'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.EmpiricalPopulation" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.EmpiricalPopulation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">EmpiricalPopulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'supplied'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.EmpiricalPopulation" title="Link to this definition">¶</a></dt>
 <dd><p>Covariate rows and the discrete law used for calibration and sampling.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -296,7 +296,7 @@ calibration measure, row-sampling probabilities, and default risk law.</p></li>
 Population support size is separate from a DGP's training sample size.
 Repeated covariate values may occupy separate rows and retain their weights.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span> <span class="o">=</span> <span class="n">EmpiricalPopulation</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">population</span><span class="o">.</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
 <span class="go">0.75</span>
@@ -305,8 +305,8 @@ Repeated covariate values may occupy separate rows and retain their weights.</p>
 </pre></div>
 </div>
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.EmpiricalPopulation.mean">
-<span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.EmpiricalPopulation.mean" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.EmpiricalPopulation.mean">
+<span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.EmpiricalPopulation.mean" title="Link to this definition">¶</a></dt>
 <dd><p>Return the weighted population mean of a row-aligned vector.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -320,7 +320,7 @@ Repeated covariate values may occupy separate rows and retain their weights.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span> <span class="o">=</span> <span class="n">EmpiricalPopulation</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
 <span class="go">0.75</span>
@@ -329,8 +329,8 @@ Repeated covariate values may occupy separate rows and retain their weights.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.EmpiricalPopulation.var">
-<span class="sig-name descname"><span class="pre">var</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.EmpiricalPopulation.var" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.EmpiricalPopulation.var">
+<span class="sig-name descname"><span class="pre">var</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.EmpiricalPopulation.var" title="Link to this definition">¶</a></dt>
 <dd><p>Return weighted population variance, without a degrees-of-freedom correction.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -345,7 +345,7 @@ a moment of the discrete population, not a sample variance estimate.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span> <span class="o">=</span> <span class="n">EmpiricalPopulation</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">var</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
 <span class="go">0.1875</span>
@@ -354,8 +354,8 @@ a moment of the discrete population, not a sample variance estimate.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.EmpiricalPopulation.cov">
-<span class="sig-name descname"><span class="pre">cov</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">left</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.EmpiricalPopulation.cov" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.EmpiricalPopulation.cov">
+<span class="sig-name descname"><span class="pre">cov</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">left</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.EmpiricalPopulation.cov" title="Link to this definition">¶</a></dt>
 <dd><p>Return weighted population covariance of two row-aligned vectors.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -369,7 +369,7 @@ a moment of the discrete population, not a sample variance estimate.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span> <span class="o">=</span> <span class="n">EmpiricalPopulation</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]],</span> <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">cov</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
 <span class="go">-0.1875</span>
@@ -380,8 +380,8 @@ a moment of the discrete population, not a sample variance estimate.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="catesim.Shapes">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">Shapes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">assignment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">effect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.Shapes" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.Shapes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">Shapes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">assignment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">effect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.Shapes" title="Link to this definition">¶</a></dt>
 <dd><p>Deterministic base inputs to the joint calibration construction.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -417,7 +417,7 @@ shapes may be omitted and are not evaluated. A DGP can be pickled only
 when its callables can: module-level functions can, lambdas cannot.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Shapes</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">Shapes</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">shapes</span> <span class="o">=</span> <span class="n">Shapes</span><span class="p">(</span><span class="n">assignment</span><span class="o">=</span><span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
 <span class="gp">... </span>                <span class="n">baseline</span><span class="o">=</span><span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
 <span class="gp">... </span>                <span class="n">effect</span><span class="o">=</span><span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]))</span>
@@ -428,8 +428,8 @@ when its callables can: module-level functions can, lambdas cannot.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="catesim.Targets">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">Targets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R0_squared</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s_tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho_be</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho_ue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho_ub</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.Targets" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.Targets">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">Targets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R0_squared</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s_tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho_be</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho_ue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rho_ub</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.Targets" title="Link to this definition">¶</a></dt>
 <dd><p>Nine scalar targets under the calibration population's weights.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -491,8 +491,8 @@ functions even when all input shape callables stay fixed.</p>
 <p class="rubric">Examples</p>
 <p>Make the example's CATE constant, removing its undefined correlations:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">constant</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">targets</span><span class="p">,</span> <span class="n">s_tau</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">rho_ue</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rho_ub</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">constant</span><span class="p">)</span>
@@ -503,8 +503,8 @@ functions even when all input shape callables stay fixed.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="catesim.examples.make_example">
-<span class="sig-prename descclassname"><span class="pre">catesim.examples.</span></span><span class="sig-name descname"><span class="pre">make_example</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.examples.make_example" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.examples.make_example">
+<span class="sig-prename descclassname"><span class="pre">synthicate.examples.</span></span><span class="sig-name descname"><span class="pre">make_example</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.examples.make_example" title="Link to this definition">¶</a></dt>
 <dd><p>Create a reproducible example population, input shapes, and targets.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -548,8 +548,8 @@ much further into the tails; see <code class="docutils literal notranslate"><spa
 No downloads, fitted models, or optional dependencies are needed.</p>
 <p class="rubric">Examples</p>
 <p>Construct and sample a calibrated DGP:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(512, 4)</span>
@@ -628,15 +628,15 @@ No downloads, fitted models, or optional dependencies are needed.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Population and specification</a><ul>
-<li><a class="reference internal" href="#catesim.EmpiricalPopulation"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation</span></code></a><ul>
-<li><a class="reference internal" href="#catesim.EmpiricalPopulation.mean"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation.mean()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.EmpiricalPopulation.var"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation.var()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.EmpiricalPopulation.cov"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation.cov()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.EmpiricalPopulation"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation</span></code></a><ul>
+<li><a class="reference internal" href="#synthicate.EmpiricalPopulation.mean"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation.mean()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.EmpiricalPopulation.var"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation.var()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.EmpiricalPopulation.cov"><code class="docutils literal notranslate"><span class="pre">EmpiricalPopulation.cov()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#catesim.Shapes"><code class="docutils literal notranslate"><span class="pre">Shapes</span></code></a></li>
-<li><a class="reference internal" href="#catesim.Targets"><code class="docutils literal notranslate"><span class="pre">Targets</span></code></a></li>
-<li><a class="reference internal" href="#catesim.examples.make_example"><code class="docutils literal notranslate"><span class="pre">make_example()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.Shapes"><code class="docutils literal notranslate"><span class="pre">Shapes</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.Targets"><code class="docutils literal notranslate"><span class="pre">Targets</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.examples.make_example"><code class="docutils literal notranslate"><span class="pre">make_example()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -648,7 +648,7 @@ No downloads, fitted models, or optional dependencies are needed.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="../_static/documentation_options.js?v=50f829f1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="DGP and sampling" href="mechanism.html"><link rel="prev" title="Population and specification" href="specification.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/api/calibration.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/api/calibration.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Calibration - CateSim 0.5.0</title>
+        <title>Calibration - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="../index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -262,8 +262,8 @@
           <section id="calibration">
 <h1>Calibration<a class="headerlink" href="#calibration" title="Link to this heading">¶</a></h1>
 <dl class="py function">
-<dt class="sig sig-object py" id="catesim.calibrate">
-<span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">calibrate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shapes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">outcome_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outcome_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propensity_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.calibrate" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.calibrate">
+<span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">calibrate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shapes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">outcome_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outcome_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propensity_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.calibrate" title="Link to this definition">¶</a></dt>
 <dd><p>Construct a DGP achieving nine feasible population targets.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -290,7 +290,7 @@ methods, and a calibration report.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="#catesim.CalibrationError" title="catesim.CalibrationError"><strong>CalibrationError</strong></a> -- If targets violate scalar or correlation constraints, a shape the
+<li><p><a class="reference internal" href="#synthicate.CalibrationError" title="synthicate.CalibrationError"><strong>CalibrationError</strong></a> -- If targets violate scalar or correlation constraints, a shape the
     targets require is missing, overlap is unattainable along the
     assignment score, a propensity falls outside <code class="docutils literal notranslate"><span class="pre">propensity_range</span></code>,
     required residual shape rank is absent, or a numerical
@@ -345,8 +345,8 @@ Shape callables and captured preprocessing/model state must remain fixed.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">CalibrationError</span><span class="p">,</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">CalibrationError</span><span class="p">,</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">dgp</span><span class="o">.</span><span class="n">calibration</span><span class="o">.</span><span class="n">residuals</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">&lt;</span> <span class="mf">1e-8</span>
@@ -372,8 +372,8 @@ Shape callables and captured preprocessing/model state must remain fixed.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="catesim.overlap_bounds">
-<span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">overlap_bounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shapes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pi</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">propensity_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.overlap_bounds" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.overlap_bounds">
+<span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">overlap_bounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shapes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pi</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">propensity_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.overlap_bounds" title="Link to this definition">¶</a></dt>
 <dd><p>Attainable average overlap for an assignment shape at a fixed prevalence.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -402,7 +402,7 @@ randomized assignment is attainable and <code class="docutils literal notranslat
 <li><p><strong>ValueError</strong> -- If <code class="docutils literal notranslate"><span class="pre">pi</span></code> is not strictly between zero and one, the range is not a
     pair with <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">lower</span> <span class="pre">&lt;</span> <span class="pre">upper</span> <span class="pre">&lt;=</span> <span class="pre">1</span></code>, or the assignment shape
     returns misaligned or nonfinite values.</p></li>
-<li><p><a class="reference internal" href="#catesim.CalibrationError" title="catesim.CalibrationError"><strong>CalibrationError</strong></a> -- If <code class="docutils literal notranslate"><span class="pre">pi</span></code> lies outside the propensity range, so that no assignment
+<li><p><a class="reference internal" href="#synthicate.CalibrationError" title="synthicate.CalibrationError"><strong>CalibrationError</strong></a> -- If <code class="docutils literal notranslate"><span class="pre">pi</span></code> lies outside the propensity range, so that no assignment
     with this prevalence can satisfy it.</p></li>
 </ul>
 </dd>
@@ -441,8 +441,8 @@ range states how far the tails may go; the returned <code class="docutils litera
 least overlap this assignment shape can reach while every positive-weight
 row keeps a propensity inside the range.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">overlap_bounds</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">overlap_bounds</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">overlap_bounds</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">pi</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">lower</span> <span class="o">&lt;</span> <span class="n">targets</span><span class="o">.</span><span class="n">q</span> <span class="o">&lt;=</span> <span class="n">upper</span>
@@ -463,8 +463,8 @@ row keeps a propensity inside the range.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="catesim.CalibrationReport">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">CalibrationReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">achieved</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residuals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerances</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coefficients</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape_retention</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'m0=0;</span> <span class="pre">average_factual_noise_sd=1'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.CalibrationReport" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.CalibrationReport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">CalibrationReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">achieved</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residuals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerances</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coefficients</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape_retention</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'m0=0;</span> <span class="pre">average_factual_noise_sd=1'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.CalibrationReport" title="Link to this definition">¶</a></dt>
 <dd><p>Read-only calibration results returned with a calibrated DGP.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Attributes<span class="colon">:</span></dt>
@@ -502,8 +502,8 @@ shifted and rescaled, so they are always retained. A shape whose
 correlations are left <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">Targets</span></code> is retained as well, and
 its retention is one up to rounding.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">report</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span><span class="o">.</span><span class="n">calibration</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">abs</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">residuals</span><span class="p">[</span><span class="s2">"q"</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-8</span>
@@ -515,8 +515,8 @@ its retention is one up to rounding.</p>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="catesim.CalibrationError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">CalibrationError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'infeasible'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.CalibrationError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.CalibrationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">CalibrationError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'infeasible'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.CalibrationError" title="Link to this definition">¶</a></dt>
 <dd><p>A target is structurally infeasible or the solver failed numerically.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -537,13 +537,13 @@ approximate DGP with silently changed targets.</p></li>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#catesim.calibrate" title="catesim.calibrate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">calibrate</span></code></a></dt><dd><p>Construct a DGP or raise an informative failure.</p>
+<dt><a class="reference internal" href="#synthicate.calibrate" title="synthicate.calibrate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">calibrate</span></code></a></dt><dd><p>Construct a DGP or raise an informative failure.</p>
 </dd>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">CalibrationError</span><span class="p">,</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">CalibrationError</span><span class="p">,</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
@@ -613,10 +613,10 @@ approximate DGP with silently changed targets.</p></li>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Calibration</a><ul>
-<li><a class="reference internal" href="#catesim.calibrate"><code class="docutils literal notranslate"><span class="pre">calibrate()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.overlap_bounds"><code class="docutils literal notranslate"><span class="pre">overlap_bounds()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.CalibrationReport"><code class="docutils literal notranslate"><span class="pre">CalibrationReport</span></code></a></li>
-<li><a class="reference internal" href="#catesim.CalibrationError"><code class="docutils literal notranslate"><span class="pre">CalibrationError</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.calibrate"><code class="docutils literal notranslate"><span class="pre">calibrate()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.overlap_bounds"><code class="docutils literal notranslate"><span class="pre">overlap_bounds()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.CalibrationReport"><code class="docutils literal notranslate"><span class="pre">CalibrationReport</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.CalibrationError"><code class="docutils literal notranslate"><span class="pre">CalibrationError</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -628,7 +628,7 @@ approximate DGP with silently changed targets.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="../_static/documentation_options.js?v=50f829f1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

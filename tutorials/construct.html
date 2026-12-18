@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Change targets or shapes" href="changes.html"><link rel="prev" title="Concepts and targets" href="../concepts.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/tutorials/construct.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/tutorials/construct.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Construct a DGP from scratch - CateSim 0.5.0</title>
+        <title>Construct a DGP from scratch - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="../index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -264,7 +264,7 @@
 <p>Supply your own covariate matrix, shape functions and nine targets.
 Each shape takes a matrix and returns one value per row.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span><span class="p">,</span> <span class="n">Shapes</span><span class="p">,</span> <span class="n">Targets</span><span class="p">,</span> <span class="n">calibrate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span><span class="p">,</span> <span class="n">Shapes</span><span class="p">,</span> <span class="n">Targets</span><span class="p">,</span> <span class="n">calibrate</span>
 
 <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 <span class="n">pop</span> <span class="o">=</span> <span class="n">EmpiricalPopulation</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"example"</span><span class="p">)</span>
@@ -308,11 +308,11 @@ without recalibrating.</p>
 </section>
 <section id="related-api">
 <h2>Related API<a class="headerlink" href="#related-api" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="../api/specification.html#catesim.EmpiricalPopulation" title="catesim.EmpiricalPopulation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EmpiricalPopulation</span></code></a> ·
-<a class="reference internal" href="../api/specification.html#catesim.Shapes" title="catesim.Shapes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Shapes</span></code></a> ·
-<a class="reference internal" href="../api/specification.html#catesim.Targets" title="catesim.Targets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Targets</span></code></a> ·
-<a class="reference internal" href="../api/calibration.html#catesim.calibrate" title="catesim.calibrate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">calibrate</span></code></a> ·
-<a class="reference internal" href="../api/calibration.html#catesim.CalibrationReport" title="catesim.CalibrationReport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CalibrationReport</span></code></a></p>
+<p><a class="reference internal" href="../api/specification.html#synthicate.EmpiricalPopulation" title="synthicate.EmpiricalPopulation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EmpiricalPopulation</span></code></a> ·
+<a class="reference internal" href="../api/specification.html#synthicate.Shapes" title="synthicate.Shapes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Shapes</span></code></a> ·
+<a class="reference internal" href="../api/specification.html#synthicate.Targets" title="synthicate.Targets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Targets</span></code></a> ·
+<a class="reference internal" href="../api/calibration.html#synthicate.calibrate" title="synthicate.calibrate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">calibrate</span></code></a> ·
+<a class="reference internal" href="../api/calibration.html#synthicate.CalibrationReport" title="synthicate.CalibrationReport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CalibrationReport</span></code></a></p>
 </section>
 </section>
 
@@ -385,7 +385,7 @@ without recalibrating.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="../_static/documentation_options.js?v=50f829f1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

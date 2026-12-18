@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Diagnostics" href="diagnostics.html"><link rel="prev" title="Calibration" href="calibration.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/api/mechanism.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/api/mechanism.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>DGP and sampling - CateSim 0.5.0</title>
+        <title>DGP and sampling - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="../index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -262,8 +262,8 @@
           <section id="dgp-and-sampling">
 <h1>DGP and sampling<a class="headerlink" href="#dgp-and-sampling" title="Link to this heading">¶</a></h1>
 <dl class="py class">
-<dt class="sig sig-object py" id="catesim.DGP">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">DGP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shapes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calibration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_coef</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outcome_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outcome_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propensity_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.DGP" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.DGP">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">DGP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shapes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calibration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_coef</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outcome_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outcome_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propensity_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.DGP" title="Link to this definition">¶</a></dt>
 <dd><p>One calibrated mechanism on a fixed empirical population.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Attributes<span class="colon">:</span></dt>
@@ -296,19 +296,19 @@ enter calibration. <code class="docutils literal notranslate"><span class="pre">
 DGP and the DGPs derived from it share one conversion. Both preserve the
 required propensity range unless it is changed in <code class="docutils literal notranslate"><span class="pre">with_targets</span></code>.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span><span class="o">.</span><span class="n">Y</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(25,)</span>
 </pre></div>
 </div>
-<p>Create a DGP with <a class="reference internal" href="calibration.html#catesim.calibrate" title="catesim.calibrate"><code class="xref py py-func docutils literal notranslate"><span class="pre">calibrate()</span></code></a> or <a class="reference internal" href="fitting.html#catesim.from_surfaces" title="catesim.from_surfaces"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_surfaces()</span></code></a>.
+<p>Create a DGP with <a class="reference internal" href="calibration.html#synthicate.calibrate" title="synthicate.calibrate"><code class="xref py py-func docutils literal notranslate"><span class="pre">calibrate()</span></code></a> or <a class="reference internal" href="fitting.html#synthicate.from_surfaces" title="synthicate.from_surfaces"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_surfaces()</span></code></a>.
 See <a class="reference internal" href="diagnostics.html"><span class="doc">Diagnostics</span></a> for summaries and population characteristics.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.DGP.with_targets">
-<span class="sig-name descname"><span class="pre">with_targets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">propensity_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'keep'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">changes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.DGP.with_targets" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.DGP.with_targets">
+<span class="sig-name descname"><span class="pre">with_targets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">propensity_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'keep'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">changes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.DGP.with_targets" title="Link to this definition">¶</a></dt>
 <dd><p>Calibrate a new DGP that differs from this one in chosen targets.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -329,7 +329,7 @@ held as described in the notes. This DGP is unchanged.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>TypeError</strong> -- If a name is not a <code class="docutils literal notranslate"><span class="pre">Targets</span></code> field.</p></li>
 <li><p><strong>ValueError</strong> -- If the propensity range is not valid.</p></li>
-<li><p><a class="reference internal" href="calibration.html#catesim.CalibrationError" title="catesim.CalibrationError"><strong>CalibrationError</strong></a> -- If the changed targets are infeasible, the propensities leave the
+<li><p><a class="reference internal" href="calibration.html#synthicate.CalibrationError" title="synthicate.CalibrationError"><strong>CalibrationError</strong></a> -- If the changed targets are infeasible, the propensities leave the
     required range, or calibration fails numerically.</p></li>
 </ul>
 </dd>
@@ -356,8 +356,8 @@ To keep the outcome shapes, pass <code class="docutils literal notranslate"><spa
 <span class="pre">rho_ub=&quot;free&quot;</span></code> together with the new <code class="docutils literal notranslate"><span class="pre">q</span></code> to <code class="docutils literal notranslate"><span class="pre">with_targets</span></code>.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">weaker</span> <span class="o">=</span> <span class="n">dgp</span><span class="o">.</span><span class="n">with_targets</span><span class="p">(</span><span class="n">q</span><span class="o">=</span><span class="mf">0.06</span><span class="p">)</span>
@@ -379,8 +379,8 @@ their correlations:</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.DGP.with_shapes">
-<span class="sig-name descname"><span class="pre">with_shapes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">changes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.DGP.with_shapes" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.DGP.with_shapes">
+<span class="sig-name descname"><span class="pre">with_shapes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">changes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.DGP.with_shapes" title="Link to this definition">¶</a></dt>
 <dd><p>Replace selected input shapes and recalibrate at the same targets.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -401,7 +401,7 @@ propensity range and all unnamed input shapes.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>TypeError</strong> -- If a name is not a <code class="docutils literal notranslate"><span class="pre">Shapes</span></code> field.</p></li>
 <li><p><strong>ValueError</strong> -- If values are invalid or identical rows have conflicting values.</p></li>
-<li><p><a class="reference internal" href="calibration.html#catesim.CalibrationError" title="catesim.CalibrationError"><strong>CalibrationError</strong></a> -- If the shapes cannot achieve the targets or required propensity
+<li><p><a class="reference internal" href="calibration.html#synthicate.CalibrationError" title="synthicate.CalibrationError"><strong>CalibrationError</strong></a> -- If the shapes cannot achieve the targets or required propensity
     range, an input removed with <code class="docutils literal notranslate"><span class="pre">None</span></code> is required by the targets,
     or calibration fails numerically.</p></li>
 </ul>
@@ -422,8 +422,8 @@ the final functions follow the new inputs. A free surface follows
 its replacement up to location and scale. Correlations marked
 <code class="docutils literal notranslate"><span class="pre">&quot;free&quot;</span></code> remain uncontrolled and their achieved values can change.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">changed</span> <span class="o">=</span> <span class="n">dgp</span><span class="o">.</span><span class="n">with_shapes</span><span class="p">(</span><span class="n">effect</span><span class="o">=</span><span class="n">population</span><span class="o">.</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">**</span> <span class="mi">3</span><span class="p">)</span>
@@ -442,8 +442,8 @@ its replacement up to location and scale. Correlations marked
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.DGP.truth">
-<span class="sig-name descname"><span class="pre">truth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'canonical'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.DGP.truth" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.DGP.truth">
+<span class="sig-name descname"><span class="pre">truth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'canonical'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.DGP.truth" title="Link to this definition">¶</a></dt>
 <dd><p>Evaluate frozen conditional functions on covariate rows.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -474,8 +474,8 @@ variances are squared noise units; means and CATE are noise units.</p>
 Row order, batch size, and other rows cannot change a row's truth when
 input shapes satisfy the row-wise callable contract.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span><span class="o">.</span><span class="n">truth</span><span class="p">()</span><span class="o">.</span><span class="n">tau</span><span class="o">.</span><span class="n">shape</span>
@@ -487,8 +487,8 @@ input shapes satisfy the row-wise callable contract.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.DGP.sample">
-<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">draws</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'canonical'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.DGP.sample" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.DGP.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">draws</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'canonical'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.DGP.sample" title="Link to this definition">¶</a></dt>
 <dd><p>Generate observations from a frozen DGP.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -543,8 +543,8 @@ given and is not a random subsample; shuffle the positions first when
 nested sizes should be random subsets.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">draw_randomness</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">draw_randomness</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">draws</span> <span class="o">=</span> <span class="n">draw_randomness</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
@@ -565,8 +565,8 @@ nested sizes should be random subsets.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="catesim.Truth">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">Truth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">e</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">complement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_e</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_complement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma0_sq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma1_sq</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.Truth" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.Truth">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">Truth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">e</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">complement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_e</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_complement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma0_sq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma1_sq</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.Truth" title="Link to this definition">¶</a></dt>
 <dd><p>Conditional functions evaluated on the rows supplied to <code class="docutils literal notranslate"><span class="pre">DGP.truth</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Attributes<span class="colon">:</span></dt>
@@ -590,8 +590,8 @@ not a noisy difference of two sampled potential outcomes.</p></li>
 restandardizing or recalibrating on those rows.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">truth</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span><span class="o">.</span><span class="n">truth</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">truth</span><span class="o">.</span><span class="n">mu1</span> <span class="o">-</span> <span class="n">truth</span><span class="o">.</span><span class="n">mu0</span><span class="p">,</span> <span class="n">truth</span><span class="o">.</span><span class="n">tau</span><span class="p">))</span>
@@ -601,8 +601,8 @@ restandardizing or recalibrating on those rows.</p>
 </pre></div>
 </div>
 <dl class="py property">
-<dt class="sig sig-object py" id="catesim.Truth.mu1">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mu1</span></span><a class="headerlink" href="#catesim.Truth.mu1" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.Truth.mu1">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mu1</span></span><a class="headerlink" href="#synthicate.Truth.mu1" title="Link to this definition">¶</a></dt>
 <dd><p>Return the treated-arm conditional mean <code class="docutils literal notranslate"><span class="pre">mu0</span> <span class="pre">+</span> <span class="pre">tau</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -611,8 +611,8 @@ restandardizing or recalibrating on those rows.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">truth</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="o">*</span><span class="n">make_example</span><span class="p">())</span><span class="o">.</span><span class="n">truth</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">truth</span><span class="o">.</span><span class="n">mu1</span><span class="p">,</span> <span class="n">truth</span><span class="o">.</span><span class="n">mu0</span> <span class="o">+</span> <span class="n">truth</span><span class="o">.</span><span class="n">tau</span><span class="p">))</span>
 <span class="go">True</span>
@@ -623,8 +623,8 @@ restandardizing or recalibrating on those rows.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="catesim.Dataset">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">Dataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.Dataset" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.Dataset">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">Dataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.Dataset" title="Link to this definition">¶</a></dt>
 <dd><p>Observed data from <code class="docutils literal notranslate"><span class="pre">DGP.sample</span></code>, separate from conditional truth.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Attributes<span class="colon">:</span></dt>
@@ -642,8 +642,8 @@ they are not unique observation identifiers.</p></li>
 treatment and outcome draws. Conditional functions are obtained separately
 with <code class="docutils literal notranslate"><span class="pre">dgp.truth(data.X)</span></code> and are not learner inputs attached to the sample.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span>
@@ -655,8 +655,8 @@ with <code class="docutils literal notranslate"><span class="pre">dgp.truth(data
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="catesim.draw_randomness">
-<span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">draw_randomness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.draw_randomness" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.draw_randomness">
+<span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">draw_randomness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.draw_randomness" title="Link to this definition">¶</a></dt>
 <dd><p>Draw population-independent random inputs from an explicit seed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -685,7 +685,7 @@ random state is not used. <code class="docutils literal notranslate"><span class
 to a frozen DGP without recalibration.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_randomness</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_randomness</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">short</span> <span class="o">=</span> <span class="n">draw_randomness</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">long</span> <span class="o">=</span> <span class="n">draw_randomness</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">short</span><span class="o">.</span><span class="n">row_uniforms</span><span class="p">,</span> <span class="n">long</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">row_uniforms</span><span class="p">)</span>
@@ -695,8 +695,8 @@ to a frozen DGP without recalibration.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="catesim.RandomDraws">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">RandomDraws</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row_uniforms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">treatment_uniforms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control_noise</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">treated_noise</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.RandomDraws" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.RandomDraws">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">RandomDraws</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row_uniforms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">treatment_uniforms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control_noise</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">treated_noise</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.RandomDraws" title="Link to this definition">¶</a></dt>
 <dd><p>Row uniforms, treatment uniforms, and standard normal arm errors.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -721,15 +721,15 @@ any finite realizations for controlled comparisons.</p></li>
 populations does not imply equal sampled rows. Sharing treatment uniforms
 across different propensities does not imply equal treatment assignments.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_randomness</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_randomness</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">draws</span> <span class="o">=</span> <span class="n">draw_randomness</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">draws</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
 <span class="go">5</span>
 </pre></div>
 </div>
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.RandomDraws.prefix">
-<span class="sig-name descname"><span class="pre">prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.RandomDraws.prefix" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.RandomDraws.prefix">
+<span class="sig-name descname"><span class="pre">prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.RandomDraws.prefix" title="Link to this definition">¶</a></dt>
 <dd><p>Return the first <code class="docutils literal notranslate"><span class="pre">n</span></code> realizations in every draw stream.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -744,7 +744,7 @@ across different propensities does not imply equal treatment assignments.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_randomness</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">draw_randomness</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">draws</span> <span class="o">=</span> <span class="n">draw_randomness</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">draws</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">control_noise</span><span class="p">,</span> <span class="n">draws</span><span class="o">.</span><span class="n">control_noise</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>
 <span class="go">True</span>
@@ -812,21 +812,21 @@ across different propensities does not imply equal treatment assignments.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">DGP and sampling</a><ul>
-<li><a class="reference internal" href="#catesim.DGP"><code class="docutils literal notranslate"><span class="pre">DGP</span></code></a><ul>
-<li><a class="reference internal" href="#catesim.DGP.with_targets"><code class="docutils literal notranslate"><span class="pre">DGP.with_targets()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.DGP.with_shapes"><code class="docutils literal notranslate"><span class="pre">DGP.with_shapes()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.DGP.truth"><code class="docutils literal notranslate"><span class="pre">DGP.truth()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.DGP.sample"><code class="docutils literal notranslate"><span class="pre">DGP.sample()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.DGP"><code class="docutils literal notranslate"><span class="pre">DGP</span></code></a><ul>
+<li><a class="reference internal" href="#synthicate.DGP.with_targets"><code class="docutils literal notranslate"><span class="pre">DGP.with_targets()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.DGP.with_shapes"><code class="docutils literal notranslate"><span class="pre">DGP.with_shapes()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.DGP.truth"><code class="docutils literal notranslate"><span class="pre">DGP.truth()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.DGP.sample"><code class="docutils literal notranslate"><span class="pre">DGP.sample()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#catesim.Truth"><code class="docutils literal notranslate"><span class="pre">Truth</span></code></a><ul>
-<li><a class="reference internal" href="#catesim.Truth.mu1"><code class="docutils literal notranslate"><span class="pre">Truth.mu1</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.Truth"><code class="docutils literal notranslate"><span class="pre">Truth</span></code></a><ul>
+<li><a class="reference internal" href="#synthicate.Truth.mu1"><code class="docutils literal notranslate"><span class="pre">Truth.mu1</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#catesim.Dataset"><code class="docutils literal notranslate"><span class="pre">Dataset</span></code></a></li>
-<li><a class="reference internal" href="#catesim.draw_randomness"><code class="docutils literal notranslate"><span class="pre">draw_randomness()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.RandomDraws"><code class="docutils literal notranslate"><span class="pre">RandomDraws</span></code></a><ul>
-<li><a class="reference internal" href="#catesim.RandomDraws.prefix"><code class="docutils literal notranslate"><span class="pre">RandomDraws.prefix()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.Dataset"><code class="docutils literal notranslate"><span class="pre">Dataset</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.draw_randomness"><code class="docutils literal notranslate"><span class="pre">draw_randomness()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.RandomDraws"><code class="docutils literal notranslate"><span class="pre">RandomDraws</span></code></a><ul>
+<li><a class="reference internal" href="#synthicate.RandomDraws.prefix"><code class="docutils literal notranslate"><span class="pre">RandomDraws.prefix()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -840,7 +840,7 @@ across different propensities does not imply equal treatment assignments.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="../_static/documentation_options.js?v=50f829f1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

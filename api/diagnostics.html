@@ -4,10 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Evaluation metrics" href="evaluation.html"><link rel="prev" title="DGP and sampling" href="mechanism.html">
-        <link rel="canonical" href="https://asmahani.github.io/cate-simulations-doc/api/diagnostics.html">
+        <link rel="canonical" href="https://asmahani.github.io/synthicate/api/diagnostics.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Diagnostics - CateSim 0.5.0</title>
+        <title>Diagnostics - SYNTHICATE 0.6.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -168,7 +168,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">CateSim 0.5.0</div></a>
+      <a href="../index.html"><div class="brand">SYNTHICATE 0.6.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">CateSim 0.5.0</span>
+  <span class="sidebar-brand-text">SYNTHICATE 0.6.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -261,11 +261,11 @@
         <article role="main" id="furo-main-content">
           <section id="diagnostics">
 <h1>Diagnostics<a class="headerlink" href="#diagnostics" title="Link to this heading">¶</a></h1>
-<p>Population diagnostics on a calibrated <a class="reference internal" href="mechanism.html#catesim.DGP" title="catesim.DGP"><code class="xref py py-class docutils literal notranslate"><span class="pre">DGP</span></code></a> describe conditional
-functions. Sample diagnostics describe the observed rows of a <a class="reference internal" href="mechanism.html#catesim.Dataset" title="catesim.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>.</p>
+<p>Population diagnostics on a calibrated <a class="reference internal" href="mechanism.html#synthicate.DGP" title="synthicate.DGP"><code class="xref py py-class docutils literal notranslate"><span class="pre">DGP</span></code></a> describe conditional
+functions. Sample diagnostics describe the observed rows of a <a class="reference internal" href="mechanism.html#synthicate.Dataset" title="synthicate.Dataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.DGP.summary">
-<span class="sig-prename descclassname"><span class="pre">DGP.</span></span><span class="sig-name descname"><span class="pre">summary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#catesim.DGP.summary" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.DGP.summary">
+<span class="sig-prename descclassname"><span class="pre">DGP.</span></span><span class="sig-name descname"><span class="pre">summary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.DGP.summary" title="Link to this definition">¶</a></dt>
 <dd><p>Describe the DGP in a few lines of text.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -288,8 +288,8 @@ Outcome quantities are in canonical units. Use <code class="docutils literal not
 <code class="docutils literal notranslate"><span class="pre">characteristics</span></code> for the unrounded values and for the entries not
 shown here.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 <span class="go">DGP on population 'seeded_example': 512 rows, 4 covariates</span>
@@ -308,8 +308,8 @@ shown here.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.DGP.characteristics">
-<span class="sig-prename descclassname"><span class="pre">DGP.</span></span><span class="sig-name descname"><span class="pre">characteristics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.DGP.characteristics" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.DGP.characteristics">
+<span class="sig-prename descclassname"><span class="pre">DGP.</span></span><span class="sig-name descname"><span class="pre">characteristics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">population</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tail_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.DGP.characteristics" title="Link to this definition">¶</a></dt>
 <dd><p>Calculate population moments and diagnostics of the frozen law.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -401,8 +401,8 @@ need not hold under a new population. These are population moments, not
 finite-sample diagnostics or Monte Carlo estimates.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span><span class="p">,</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmpiricalPopulation</span><span class="p">,</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">stats</span> <span class="o">=</span> <span class="n">dgp</span><span class="o">.</span><span class="n">characteristics</span><span class="p">()</span>
@@ -423,8 +423,8 @@ finite-sample diagnostics or Monte Carlo estimates.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="catesim.DGP.approximation">
-<span class="sig-prename descclassname"><span class="pre">DGP.</span></span><span class="sig-name descname"><span class="pre">approximation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">basis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">population</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.DGP.approximation" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.DGP.approximation">
+<span class="sig-prename descclassname"><span class="pre">DGP.</span></span><span class="sig-name descname"><span class="pre">approximation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">basis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">population</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.DGP.approximation" title="Link to this definition">¶</a></dt>
 <dd><p>Measure weighted linear-projection fit to base and realized shapes.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -460,8 +460,8 @@ learner's validation score. When the basis spans the positive-weight
 support, a perfect score can simply be an interpolation identity.
 Changing the evaluation population does not recalibrate functions.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dgp</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">report</span> <span class="o">=</span> <span class="n">dgp</span><span class="o">.</span><span class="n">approximation</span><span class="p">()</span>
@@ -474,8 +474,8 @@ Changing the evaluation population does not recalibrate functions.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="catesim.linear_basis">
-<span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">linear_basis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.linear_basis" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.linear_basis">
+<span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">linear_basis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.linear_basis" title="Link to this definition">¶</a></dt>
 <dd><p>Build an intercept column followed by the numeric covariates.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -489,7 +489,7 @@ Changing the evaluation population does not recalibrate functions.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">linear_basis</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">linear_basis</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">linear_basis</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">]])</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">[[1.0, 2.0], [1.0, 3.0]]</span>
 </pre></div>
@@ -497,8 +497,8 @@ Changing the evaluation population does not recalibrate functions.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="catesim.sample_diagnostics">
-<span class="sig-prename descclassname"><span class="pre">catesim.</span></span><span class="sig-name descname"><span class="pre">sample_diagnostics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">population</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#catesim.sample_diagnostics" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="synthicate.sample_diagnostics">
+<span class="sig-prename descclassname"><span class="pre">synthicate.</span></span><span class="sig-name descname"><span class="pre">sample_diagnostics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">population</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#synthicate.sample_diagnostics" title="Link to this definition">¶</a></dt>
 <dd><p>Realized treatment prevalence and covariate-value coverage.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -528,8 +528,8 @@ as equal; row identifiers are not used. Duplicate population values retain
 their combined weight. These are sample summaries, not the DGP's true
 prevalence or overlap.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">sample_diagnostics</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">catesim.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibrate</span><span class="p">,</span> <span class="n">sample_diagnostics</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">synthicate.examples</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_example</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="n">make_example</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sample</span> <span class="o">=</span> <span class="n">calibrate</span><span class="p">(</span><span class="n">population</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">123</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">report</span> <span class="o">=</span> <span class="n">sample_diagnostics</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">population</span><span class="p">)</span>
@@ -599,11 +599,11 @@ prevalence or overlap.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Diagnostics</a><ul>
-<li><a class="reference internal" href="#catesim.DGP.summary"><code class="docutils literal notranslate"><span class="pre">DGP.summary()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.DGP.characteristics"><code class="docutils literal notranslate"><span class="pre">DGP.characteristics()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.DGP.approximation"><code class="docutils literal notranslate"><span class="pre">DGP.approximation()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.linear_basis"><code class="docutils literal notranslate"><span class="pre">linear_basis()</span></code></a></li>
-<li><a class="reference internal" href="#catesim.sample_diagnostics"><code class="docutils literal notranslate"><span class="pre">sample_diagnostics()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.DGP.summary"><code class="docutils literal notranslate"><span class="pre">DGP.summary()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.DGP.characteristics"><code class="docutils literal notranslate"><span class="pre">DGP.characteristics()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.DGP.approximation"><code class="docutils literal notranslate"><span class="pre">DGP.approximation()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.linear_basis"><code class="docutils literal notranslate"><span class="pre">linear_basis()</span></code></a></li>
+<li><a class="reference internal" href="#synthicate.sample_diagnostics"><code class="docutils literal notranslate"><span class="pre">sample_diagnostics()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -615,7 +615,7 @@ prevalence or overlap.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=67b26ddf"></script>
+</div><script src="../_static/documentation_options.js?v=50f829f1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
